@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicoly & Matheus — 10 de Agosto de 2028</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --azul-1:#EAF6FA;--azul-2:#D3EAF3;--azul-3:#A8D5E2;--azul-4:#7FB8CE;--azul-5:#3E6B80;
+  --texto:#3D4F58;--suave:#7F939D;--branco:#FFFFFF;
+  --sombra:0 12px 40px rgba(126,184,206,.18);
+  --sombra-forte:0 18px 50px rgba(62,107,128,.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;color:var(--texto);background:#FBFEFF;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.15}
+.container{width:min(1100px,92%);margin:0 auto}
+section{padding:100px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--azul-4);font-weight:500;margin-bottom:18px}
+.titulo-secao{font-size:clamp(2rem,4.5vw,3rem);color:var(--azul-5);margin-bottom:14px}
+.divisor{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 40px;color:var(--azul-3);font-size:.9rem}
+.divisor span{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--azul-3))}
+.divisor span:last-child{background:linear-gradient(90deg,var(--azul-3),transparent)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(14px);background:rgba(251,254,255,.78);border-bottom:1px solid rgba(168,213,226,.28);transition:.35s}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--azul-5);letter-spacing:.04em}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--texto);font-size:.88rem;letter-spacing:.05em;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1.5px;background:var(--azul-4);transition:width .35s}
+.nav-links a:hover{color:var(--azul-5)}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:none;font-size:1.5rem;color:var(--azul-5);cursor:pointer}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 20% 15%, #EAF6FA 0%, transparent 55%),radial-gradient(circle at 82% 78%, #DCF0F7 0%, transparent 55%),linear-gradient(180deg,#FFFFFF 0%, #F5FBFD 60%, #EAF6FA 100%);
+  padding:120px 0 80px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:flutuar 16s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#CDE9F3;top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:#BFE1EF;bottom:-120px;right:-80px;animation-delay:-7s}
+@keyframes flutuar{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,-32px) scale(1.09)}}
+.hero-inner{position:relative;z-index:2;width:min(760px,92%)}
+.hero h1{font-size:clamp(3rem,10vw,6.2rem);color:var(--azul-5);font-weight:300;letter-spacing:.01em;margin:6px 0 4px}
+.hero h1 .amp{font-style:italic;color:var(--azul-4);font-size:.72em;display:inline-block;margin:0 .12em;transform:translateY(-.06em)}
+.hero .data-hero{font-size:clamp(.95rem,2.3vw,1.15rem);letter-spacing:.22em;text-transform:uppercase;color:var(--azul-5);margin-top:22px;font-weight:400}
+.hero .local-hero{font-size:.92rem;letter-spacing:.12em;color:var(--suave);margin-top:8px}
+.countdown{display:flex;justify-content:center;gap:clamp(14px,4vw,42px);margin-top:52px;flex-wrap:wrap}
+.countdown div{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.countdown b{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5.5vw,2.9rem);color:var(--azul-5);font-weight:400;line-height:1}
+.countdown small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-4);margin-top:10px}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:var(--azul-4);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;z-index:2;animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{opacity:.45;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(7px)}}
+
+.grande-dia{background:var(--branco);text-align:center}
+.cards-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin-top:20px}
+.card-info{background:linear-gradient(180deg,#FBFEFF,#F2FAFD);border:1px solid rgba(168,213,226,.45);border-radius:20px;padding:38px 26px;transition:.4s}
+.card-info:hover{transform:translateY(-6px);box-shadow:var(--sombra);border-color:var(--azul-3)}
+.card-info .icone{font-size:1.6rem;margin-bottom:14px;display:block}
+.card-info h3{font-size:1.35rem;color:var(--azul-5);margin-bottom:8px}
+.card-info p{font-size:.94rem;color:var(--suave)}
+
+.local{background:linear-gradient(180deg,#F5FBFD,#EAF6FA)}
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:30px}
+.local-texto h3{font-size:1.9rem;color:var(--azul-5);margin-bottom:16px}
+.local-texto p{color:var(--suave);margin-bottom:12px}
+.local-texto .endereco{background:var(--branco);border-left:3px solid var(--azul-3);padding:18px 22px;border-radius:0 14px 14px 0;margin:22px 0;font-size:.95rem;color:var(--texto)}
+.local-mapa{background:var(--branco);border-radius:22px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid rgba(168,213,226,.4);position:relative}
+.local-mapa iframe{width:100%;height:100%;border:0}
+.btn{display:inline-block;padding:14px 34px;border-radius:50px;background:var(--azul-5);color:#fff;text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;transition:.35s;border:none;cursor:pointer;font-family:'Jost',sans-serif}
+.btn:hover{background:var(--azul-4);transform:translateY(-2px);box-shadow:0 12px 28px rgba(127,184,206,.4)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.presentes{background:var(--branco);text-align:center}
+.presentes .intro{max-width:620px;margin:0 auto 50px;color:var(--suave);font-size:.98rem}
+.categoria{margin-bottom:44px;text-align:left}
+.categoria h3{font-size:1.5rem;color:var(--azul-5);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.categoria h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--azul-2),transparent)}
+.grid-presentes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item-presente{background:linear-gradient(180deg,#FBFEFF,#F4FAFD);border:1px solid rgba(168,213,226,.45);border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;transition:.35s}
+.item-presente:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--azul-3)}
+.item-presente .nome{font-size:.97rem;color:var(--texto);margin-bottom:4px}
+.item-presente .preco{font-size:.85rem;color:var(--azul-4);letter-spacing:.06em;margin-bottom:16px}
+.item-presente .btn-reservar{align-self:flex-start;background:none;border:1.5px solid var(--azul-3);color:var(--azul-5);padding:8px 20px;border-radius:50px;cursor:pointer;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-family:'Jost',sans-serif;transition:.3s}
+.item-presente .btn-reservar:hover{background:var(--azul-3);color:#fff}
+.item-presente.reservado{opacity:.62;background:#F1F8FB}
+.item-presente.reservado .btn-reservar{background:var(--azul-5);border-color:var(--azul-5);color:#fff;cursor:default}
+.carregando{text-align:center;color:var(--suave);padding:30px;font-size:.9rem;letter-spacing:.1em}
+
+.rsvp{background:linear-gradient(180deg,#EAF6FA,#F7FCFE)}
+.prazo-banner{max-width:720px;margin:0 auto 50px;background:var(--branco);border-radius:20px;padding:28px 32px;box-shadow:var(--sombra);border:1px solid rgba(168,213,226,.5);display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;text-align:center}
+.prazo-banner .icone-alerta{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--azul-2),var(--azul-3));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.prazo-banner .txt{flex:1;min-width:220px;text-align:left}
+.prazo-banner .txt strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--azul-5);font-weight:500}
+.prazo-banner .txt span{font-size:.9rem;color:var(--suave)}
+.prazo-banner .contador-prazo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--azul-4);font-weight:500;white-space:nowrap}
+.prazo-banner.encerrado{border-color:#E5B4B4;background:#FDF6F6}
+.prazo-banner.encerrado .txt strong{color:#B06A6A}
+.rsvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-top:10px}
+.form-card{background:var(--branco);border-radius:24px;padding:40px 36px;box-shadow:var(--sombra-forte);border:1px solid rgba(168,213,226,.4)}
+.form-card h3{font-size:1.8rem;color:var(--azul-5);margin-bottom:6px}
+.form-card .sub{font-size:.88rem;color:var(--suave);margin-bottom:26px}
+.campo{margin-bottom:20px}
+.campo label{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-5);margin-bottom:9px;font-weight:500}
+.campo input,.campo select,.campo textarea{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--azul-2);background:#FBFEFF;font-family:'Jost',sans-serif;font-size:.94rem;color:var(--texto);transition:.3s;outline:none}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--azul-4);background:#fff;box-shadow:0 0 0 4px rgba(168,213,226,.22)}
+.campo textarea{resize:vertical;min-height:88px}
+.form-card .btn{width:100%;padding:16px}
+.aviso-demo{font-size:.74rem;color:var(--suave);text-align:center;margin-top:16px;opacity:.8}
+.lista-card{background:var(--branco);border-radius:24px;padding:40px 36px;box-shadow:var(--sombra);border:1px solid rgba(168,213,226,.4)}
+.lista-card h3{font-size:1.8rem;color:var(--azul-5);margin-bottom:6px}
+.lista-card .total{font-size:.82rem;color:var(--azul-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.confirmados{list-style:none;max-height:430px;overflow-y:auto;padding-right:8px}
+.confirmados::-webkit-scrollbar{width:5px}
+.confirmados::-webkit-scrollbar-thumb{background:var(--azul-2);border-radius:10px}
+.confirmados li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(168,213,226,.25);animation:entra .45s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--azul-2),var(--azul-3));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--azul-5);font-weight:600}
+.confirmados .info strong{display:block;font-size:.95rem;font-weight:500;color:var(--texto)}
+.confirmados .info small{font-size:.78rem;color:var(--suave)}
+.vazio{text-align:center;color:var(--suave);font-size:.9rem;padding:36px 0}
+
+footer{background:var(--azul-5);color:#DCEFF5;text-align:center;padding:64px 20px 44px}
+footer .monograma{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;font-weight:300;margin-bottom:10px}
+footer p{font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+footer .coracao{color:var(--azul-3);margin:16px 0;font-size:.9rem}
+
+@media(max-width:900px){
+  .local-grid,.rsvp-grid{grid-template-columns:1fr;gap:36px}
+  .nav-links{position:fixed;top:68px;left:0;right:0;background:rgba(251,254,255,.98);backdrop-filter:blur(14px);flex-direction:column;gap:0;padding:10px 0;border-bottom:1px solid rgba(168,213,226,.3);transform:translateY(-130%);transition:.4s;box-shadow:var(--sombra)}
+  .nav-links.aberto{transform:translateY(0)}
+  .nav-links li{width:100%;text-align:center}
+  .nav-links a{display:block;padding:15px 0}
+  .menu-btn{display:block}
+  section{padding:70px 0}
+  .form-card,.lista-card{padding:30px 24px}
+  .prazo-banner{text-align:center}
+  .prazo-banner .txt{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-logo">A &amp; L</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#grande-dia">O Grande Dia</a></li>
+      <li><a href="#local">Local</a></li>
+      <li><a href="#presentes">Presentes</a></li>
+      <li><a href="#confirmar">Confirmar Presença</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Vamos nos casar</p>
+    <h1>Nicoly<span class="amp">&amp;</span>Matheus</h1>
+    <div class="divisor"><span></span>♡<span></span></div>
+    <p class="data-hero">10 de Agosto de 2028 · Sabado · 10h</p>
+    <p class="local-hero">Igreja Nossa Senhora da Conceição · Itaporanga, PB</p>
+    <div class="countdown" id="countdownCasamento">
+      <div><b>--</b><small>dias</small></div>
+      <div><b>--</b><small>horas</small></div>
+      <div><b>--</b><small>min</small></div>
+      <div><b>--</b><small>seg</small></div>
+    </div>
+  </div>
+  <div class="scroll-hint">role para baixo</div>
+</header>
+
+<section class="grande-dia" id="grande-dia">
+  <div class="container">
+    <p class="eyebrow">Save the date</p>
+    <h2 class="titulo-secao">O Grande Dia</h2>
+    <div class="divisor"><span></span>♡<span></span></div>
+    <div class="cards-info">
+      <div class="card-info"><span class="icone">📅</span><h3>12 de Agosto</h3><p>Sábado, 2028<br>Cerimônia às 10h00</p></div>
+      <div class="card-info"><span class="icone">💍</span><h3>A Cerimônia</h3><p>Igreja Nossa Senhora da Conceição</p></div>
+      <div class="card-info"><span class="icone">🥂</span><h3>A Recepção</h3><p>Almoço e festa<br>a partir das 12h00</p></div>
+      <div class="card-info"><span class="icone">👗</span><h3>Traje</h3><p>Esporte fino<br>Traje social leve</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="container">
+    <p class="eyebrow">Onde nos encontramos</p>
+    <h2 class="titulo-secao">O Local</h2>
+    <div class="divisor"><span></span>♡<span></span></div>
+    <div class="local-grid">
+      <div class="local-texto">
+        <h3>NOME DO LOCAL ATUALIZAR</h3>
+        <p>Descrição do local</p>
+        <div class="endereco"><strong>Endereço</strong><br>RUA<br>Itaporanga · PB · CEP 58780-000</div>
+        <p style="font-size:.9rem">🚗 Estacionamento gratuito no local<br>🕐 Recepção a partir das 15h30</p>
+        <a class="btn" href="linkdolocalnomapa" target="_blank" rel="noopener" style="margin-top:22px">Ver no mapa</a>
+      </div>
+      <div class="local-mapa">
+        <iframe src="linkdolocalnomapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa do local do casamento"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="presentes" id="presentes">
+  <div class="container">
+    <p class="eyebrow">Lista de enxoval</p>
+    <h2 class="titulo-secao">Lista de Presentes</h2>
+    <div class="divisor"><span></span>♡<span></span></div>
+    <p class="intro">A maior alegria é ter você com a gente. Mas se quiser nos ajudar a montar nosso novo lar, preparamos uma lista com muito carinho. Os itens já reservados aparecem marcados.</p>
+    <div id="listaPresentes"><p class="carregando">Carregando lista de presentes...</p></div>
+  </div>
+</section>
+
+<section class="rsvp" id="confirmar">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center">Confirmação de presença</p>
+    <h2 class="titulo-secao" style="text-align:center">Você vem?</h2>
+    <div class="divisor"><span></span>♡<span></span></div>
+
+    <div class="prazo-banner" id="prazoBanner">
+      <div class="icone-alerta">⏰</div>
+      <div class="txt">
+        <strong>Último dia para confirmar</strong>
+        <span id="prazoTexto">15 de agosto de 2028</span>
+      </div>
+      <div class="contador-prazo" id="contadorPrazo">--</div>
+    </div>
+
+    <div class="rsvp-grid">
+      <div class="form-card">
+        <h3>Confirmar presença</h3>
+        <p class="sub">Preencha os dados abaixo até a data limite.</p>
+        <form id="formRSVP">
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+          </div>
+          <div class="campo">
+            <label for="acompanhantes">Acompanhantes</label>
+            <select id="acompanhantes" name="acompanhantes">
+              <option value="0">Vou sozinho(a)</option>
+              <option value="1">+1 acompanhante</option>
+              <option value="2">+2 acompanhantes</option>
+              <option value="3">+3 acompanhantes</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem (opcional)</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Deixe um recado para os noivos..."></textarea>
+          </div>
+          <button type="submit" class="btn" id="btnConfirmar">Confirmar presença</button>
+        </form>
+      </div>
+
+      <div class="lista-card">
+        <h3>Confirmados</h3>
+        <p class="total" id="totalConfirmados">Carregando...</p>
+        <ul class="confirmados" id="listaConfirmados">
+          <li class="vazio">Carregando confirmações...</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="monograma">A &amp; L</div>
+  <p>12 de Agosto de 2028</p>
+  <div class="coracao">♡</div>
+  <p style="font-size:.72rem;opacity:.6">Feito com amor para celebrar com você</p>
+</footer>
+
+<!-- Biblioteca do Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* ============================================================
+   ⚠️ CONFIGURAÇÃO — SUBSTITUA AQUI PELAS SUAS CHAVES DO SUPABASE
+   ============================================================ */
+const SUPABASE_URL      = 'https://hiiaugefmdbpxuvdqwlk.supabase.co/auth/v1/.well-known/jwks.json';   // ex: https://abcdefgh.supabase.co
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhpaWF1Z2VmbWRicHh1dmRxd2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzE2NjEsImV4cCI6MjExMjcwNzY2MX0.KeONY0DB6LTF69B7TgaDi0gIGNOAkjJ8MOcVEEtpMVo';      // a chave longa que começa com eyJ...
+
+/* Datas do casamento e do prazo de confirmação */
+const CONFIG = {
+  dataCasamento: '2028-08-12T10:00:00',
+  prazoRSVP:     '2028-08-01T23:59:59'
+};
+
+/* ============================================================
+   CLIENTE SUPABASE
+   ============================================================ */
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* Aviso amigável caso as chaves não tenham sido trocadas */
+if (SUPABASE_URL.includes('COLE_AQUI') || SUPABASE_ANON_KEY.includes('COLE_AQUI')) {
+  console.warn('⚠️ ATENÇÃO: Substitua SUPABASE_URL e SUPABASE_ANON_KEY pelas suas chaves do Supabase!');
+}
+
+/* ============================================================
+   CONTAGEM REGRESSIVA DO CASAMENTO
+   ============================================================ */
+function atualizarContagemCasamento(){
+  const alvo = new Date(CONFIG.dataCasamento).getTime();
+  const diff = alvo - Date.now();
+  const el = document.getElementById('countdownCasamento');
+  if(!el) return;
+  const nums = el.querySelectorAll('b');
+  if(diff <= 0){ nums.forEach(n => n.textContent = '00'); return; }
+  nums[0].textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
+  nums[1].textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+  nums[2].textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+  nums[3].textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+}
+
+/* ============================================================
+   PRAZO DE CONFIRMAÇÃO
+   ============================================================ */
+function formatarDataLonga(iso){
+  return new Date(iso).toLocaleDateString('pt-BR',{ day:'2-digit', month:'long', year:'numeric' });
+}
+
+function atualizarPrazo(){
+  const banner = document.getElementById('prazoBanner');
+  const contador = document.getElementById('contadorPrazo');
+  const texto = document.getElementById('prazoTexto');
+  const form = document.getElementById('formRSVP');
+  texto.textContent = formatarDataLonga(CONFIG.prazoRSVP);
+
+  const diff = new Date(CONFIG.prazoRSVP).getTime() - Date.now();
+  if(diff <= 0){
+    banner.classList.add('encerrado');
+    contador.textContent = 'Prazo encerrado';
+    form.querySelectorAll('input,select,textarea,button').forEach(el => el.disabled = true);
+    document.getElementById('btnConfirmar').textContent = 'Prazo encerrado';
+    return;
+  }
+  const dias = Math.ceil(diff / 86400000);
+  contador.textContent = dias === 1 ? 'Falta 1 dia' : `Faltam ${dias} dias`;
+}
+
+/* ============================================================
+   LISTA DE PRESENTES (Supabase)
+   ============================================================ */
+const PRESENTES = [
+  { categoria:'Cozinha', itens:[
+    { nome:'Jogo de panelas antiaderente', preco:'R$ 480' },
+    { nome:'Conjunto de facas profissionais', preco:'R$ 320' },
+    { nome:'Air Fryer 5L', preco:'R$ 550' },
+    { nome:'Jogo de potes herméticos (10 peças)', preco:'R$ 180' }
+  ]},
+  { categoria:'Mesa Posta', itens:[
+    { nome:'Aparelho de jantar 20 peças', preco:'R$ 620' },
+    { nome:'Jogo de taças de cristal (6 un.)', preco:'R$ 340' },
+    { nome:'Jogo de talheres inox (24 peças)', preco:'R$ 290' },
+    { nome:'Toalha de mesa bordada', preco:'R$ 150' }
+  ]},
+  { categoria:'Quarto', itens:[
+    { nome:'Jogo de cama queen 200 fios', preco:'R$ 420' },
+    { nome:'Kit de toalhas de banho (4 un.)', preco:'R$ 260' },
+    { nome:'Edredom duplo pluma', preco:'R$ 380' }
+  ]},
+  { categoria:'Sala & Lavanderia', itens:[
+    { nome:'Aspirador vertical', preco:'R$ 690' },
+    { nome:'Máquina de lavar 11kg', preco:'R$ 1.890' },
+    { nome:'Jogo de almofadas decorativas', preco:'R$ 120' }
+  ]}
+];
+
+async function carregarReservas(){
+  const { data, error } = await db.from('presentes_reservados').select('item_chave');
+  if(error){ console.error('Erro ao carregar reservas:', error); return []; }
+  return (data || []).map(i => i.item_chave);
+}
+
+async function reservarPresente(chave){
+  const { error } = await db.from('presentes_reservados').insert([{ item_chave: chave }]);
+  if(error){
+    console.error('Erro ao reservar:', error);
+    if(error.code === '23505'){
+      alert('Este item já foi reservado por outro convidado. A lista será atualizada.');
+    } else {
+      alert('Não foi possível reservar. Tente novamente.');
+    }
+    return false;
+  }
+  return true;
+}
+
+async function renderizarPresentes(){
+  const container = document.getElementById('listaPresentes');
+  const reservados = await carregarReservas();
+  container.innerHTML = '';
+
+  PRESENTES.forEach(cat => {
+    const div = document.createElement('div');
+    div.className = 'categoria';
+
+    const h3 = document.createElement('h3');
+    h3.textContent = cat.categoria;
+    div.appendChild(h3);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid-presentes';
+
+    cat.itens.forEach(item => {
+      const chave = cat.categoria + '|' + item.nome;
+      const reservado = reservados.includes(chave);
+
+      const card = document.createElement('div');
+      card.className = 'item-presente' + (reservado ? ' reservado' : '');
+      card.innerHTML = `
+        <div>
+          <div class="nome">${item.nome}</div>
+          <div class="preco">${item.preco}</div>
+        </div>
+        <button class="btn-reservar" ${reservado ? 'disabled' : ''}>
+          ${reservado ? '✓ Reservado' : 'Reservar'}
+        </button>
+      `;
+
+      if(!reservado){
+        card.querySelector('.btn-reservar').addEventListener('click', async (e) => {
+          const btn = e.target;
+          btn.disabled = true;
+          btn.textContent = 'Reservando...';
+          const ok = await reservarPresente(chave);
+          if(ok){
+            btn.textContent = '✓ Reservado';
+            await renderizarPresentes();
+          } else {
+            await renderizarPresentes();
+          }
+        });
+      }
+      grid.appendChild(card);
+    });
+    div.appendChild(grid);
+    container.appendChild(div);
+  });
+}
+
+/* ============================================================
+   RSVP — CONFIRMAÇÃO E LISTA (Supabase)
+   ============================================================ */
+function iniciais(nome){
+  const p = nome.trim().split(/\s+/);
+  return p.length === 1
+    ? p[0].charAt(0).toUpperCase()
+    : (p[0].charAt(0) + p[p.length-1].charAt(0)).toUpperCase();
+}
+
+async function carregarConfirmados(){
+  const { data, error } = await db
+    .from('rsvp')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if(error){ console.error('Erro ao carregar confirmados:', error); return []; }
+  return data || [];
+}
+
+async function renderizarConfirmados(){
+  const lista = document.getElementById('listaConfirmados');
+  const totalEl = document.getElementById('totalConfirmados');
+  const confirmados = await carregarConfirmados();
+
+  if(confirmados.length === 0){
+    lista.innerHTML = '<li class="vazio">Seja o primeiro a confirmar 💙</li>';
+    totalEl.textContent = 'Nenhuma confirmação ainda';
+    return;
+  }
+
+  let totalPessoas = 0;
+  confirmados.forEach(c => totalPessoas += 1 + Number(c.acompanhantes || 0));
+  totalEl.textContent = `${confirmados.length} confirmação(ões) · ${totalPessoas} pessoa(s) no total`;
+
+  lista.innerHTML = confirmados.map(c => {
+    const extra = Number(c.acompanhantes) > 0
+      ? `+${c.acompanhantes} acompanhante${c.acompanhantes > 1 ? 's' : ''}`
+      : 'Sem acompanhantes';
+    return `
+      <li>
+        <div class="avatar">${iniciais(c.nome)}</div>
+        <div class="info">
+          <strong>${c.nome}</strong>
+          <small>${extra}</small>
+        </div>
+      </li>`;
+  }).join('');
+}
+
+async function salvarConfirmacao(registro){
+  const { data: existente, error: errBusca } = await db
+    .from('rsvp')
+    .select('id')
+    .eq('nome', registro.nome)
+    .maybeSingle();
+
+  if(errBusca){ console.error(errBusca); return false; }
+
+  if(existente){
+    const { error } = await db.from('rsvp').update(registro).eq('id', existente.id);
+    if(error){ console.error(error); return false; }
+  } else {
+    const { error } = await db.from('rsvp').insert([registro]);
+    if(error){ console.error(error); return false; }
+  }
+  return true;
+}
+
+document.getElementById('formRSVP').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  if(Date.now() > new Date(CONFIG.prazoRSVP).getTime()){
+    alert('O prazo para confirmação já encerrou. Entre em contato com os noivos.');
+    return;
+  }
+
+  const nome = document.getElementById('nome').value.trim();
+  const acompanhantes = parseInt(document.getElementById('acompanhantes').value);
+  const mensagem = document.getElementById('mensagem').value.trim();
+  if(!nome) return;
+
+  const btn = document.getElementById('btnConfirmar');
+  const textoOriginal = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const ok = await salvarConfirmacao({ nome, acompanhantes, mensagem });
+
+  if(!ok){
+    alert('Não foi possível salvar sua confirmação. Verifique sua conexão e tente novamente.');
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+    return;
+  }
+
+  this.reset();
+  btn.textContent = 'Presença confirmada ✓';
+  await renderizarConfirmados();
+  document.getElementById('listaConfirmados').scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+  setTimeout(() => {
+    btn.textContent = 'Confirmar presença';
+    btn.disabled = false;
+  }, 2600);
+});
+
+/* ============================================================
+   MENU MOBILE
+   ============================================================ */
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('aberto');
+});
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('aberto');
+  });
+});
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+async function iniciar(){
+  atualizarContagemCasamento();
+  setInterval(atualizarContagemCasamento, 1000);
+  atualizarPrazo();
+  setInterval(atualizarPrazo, 60000);
+
+  await Promise.all([renderizarPresentes(), renderizarConfirmados()]);
+}
+iniciar();
+</script>
+</body>
+</html>
